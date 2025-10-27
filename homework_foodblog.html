@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Blog</title>
+
+  <!-- Bootstrap 4 -->
+  <link
+    rel="stylesheet"
+    href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+  />
+
+  <!-- Google Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <div id="app">
+    <!-- Header & Navbar -->
+    <header>
+      <nav-bar></nav-bar>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container py-5 text-center">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <h1 class="display-4 mb-4" style="font-family: 'Sacramento', cursive">
+            Food Blog
+          </h1>
+
+          <img
+            v-bind:src="chiliImage"
+            alt="White Chicken Chili"
+            class="img-fluid rounded shadow mb-4"
+          />
+
+          <h2 class="text-success mb-3">Comments</h2>
+
+          <div
+            class="card"
+            v-for="(comment, index) in comments"
+            :key="index"
+          >
+            <div class="card-body text-left">
+              <h5 class="card-title">
+                <strong
+                  @click="openBio(comment)"
+                  class="author-link"
+                >
+                  {{ comment.author }}
+                </strong>
+                —
+                <small class="text-muted">{{ comment.date }}</small>
+              </h5>
+              <p class="card-text">{{ comment.text }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bio Popup -->
+      <div v-if="selectedComment" class="bio-overlay" @click.self="closeBio">
+        <div class="bio-popup">
+          <button class="close" @click="closeBio">&times;</button>
+          <h4>{{ selectedComment.author }}</h4>
+          <p><strong>Foodie Level:</strong> {{ selectedComment.foodieLevel }}</p>
+          <p><strong>Bio:</strong> {{ selectedComment.bio }}</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-3 mt-5">
+      <small>&copy; 2025 Food Blog — Making Flavors, One Recipe at a Time 🍲</small>
+    </footer>
+  </div>
+
+  <!-- Vue -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+  <!-- Vue App -->
+  <script src="js/app.js"></script>
+</body>
+</html>
